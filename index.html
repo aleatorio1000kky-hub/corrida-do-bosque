@@ -938,7 +938,6 @@ if (window.THREE) (function () {
     }
     if (prevLane !== lane) lane = prevLane;
     stumbleT = 0.5; shake = 0.35;
-    beep(180, 0.25, 'sawtooth', 0.08, 90);
     showChase();
   }
   function showChase() {
@@ -2529,6 +2528,10 @@ if (window.THREE) (function () {
     if (state !== 'playing') return;
     if (a === 'left' && lane > 0) { prevLane = lane; lane--; sndSide(); }
     else if (a === 'right' && lane < 2) { prevLane = lane; lane++; sndSide(); }
+    else if ((a === 'left' || a === 'right') && mode === 'solo' && !(typeof rocketT !== 'undefined' && (rocketT > 0 || planando)) && stumbleT <= 0) {
+      // bateu na parede do lado: só a fala do guarda, sem som de batida
+      prevLane = lane; px += (a === 'left' ? -0.7 : 0.7); bumpSide();
+    }
     else if (a === 'jump' && grounded && vy <= 0) { vy = mode === 'lava' ? 12.5 : 13.2; slideT = 0; grounded = false; rollNext = false; jumpAsk = 0; sndJump(); }
     else if (a === 'jump') { jumpAsk = performance.now(); rollNext = false; }
     else if (a === 'slide') {
